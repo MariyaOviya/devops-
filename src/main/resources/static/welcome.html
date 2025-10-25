@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cosmo/bootstrap.min.css" />
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div align="center">
+    <h2>Menstruation Cycle Tracker</h2>
+    <div align="left">
+        <h3><a th:href="@{'/new'}">Add New Record</a></h3>
+    </div>
+    <div class="col-sm-6" align="center">
+        <table class="table table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Cycle Start Date</th>
+                    <th>Cycle End Date</th>
+                    <th>Symptoms</th>
+                    <th>Notes</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cycle : ${listcycles}">
+                    <td th:text="${cycle.id}">1</td>
+                    <td th:text="${cycle.startDate}">2025-10-01</td>
+                    <td th:text="${cycle.endDate}">2025-10-06</td>
+                    <td th:text="${cycle.symptoms}">Cramps</td>
+                    <td th:text="${cycle.notes}">Mild Pain</td>
+                    <td><a th:href="@{'/edit/' + ${cycle.id}}">Edit</a></td>
+                    <td><a th:href="@{'/delete/' + ${cycle.id}}">Delete</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <form th:action="@{/logout}" method="get">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
